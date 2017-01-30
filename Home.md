@@ -123,7 +123,7 @@ through definitions of functions and call, etc.).
 Finally, to check anonymity as well, identity names to be revealed
 (and only them) must have `id` as prefix (e.g., `idName`). 
 
-#### Improve precision:
+#### Improve Precision
 Note that, currently, UKano does not detect safe conditionals and consider
 all conditionals unsafe by default. UKano lists conditionals for which WA
 could not be established. You should check that they correspond to safe
