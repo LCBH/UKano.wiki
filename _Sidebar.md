@@ -7,7 +7,7 @@ Table of Contents
       * [Basic](#basic)
       * [How it works?](#how-it-works)
       * [Options](#options)
-      * [Idealizations Heuristics](#idealizations-heuristics)
+      * [Idealisations Heuristics](#idealisations-heuristics)
       * [Expected Format](#expected-format)
          * [Improve precision](#improve-precision)
    * [Our Case Studies](#our-case-studies)
