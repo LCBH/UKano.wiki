@@ -2,17 +2,17 @@
 > Lucca Hirschi     
 > http://projects.lsv.ens-cachan.fr/ukano/
 
-*UKano* is a modified version of the ProVerif tool including automatic
-verification of anonymity and unlinkability of 2-agents protocols.
-See [UKAno webpage](http://projects.lsv.ens-cachan.fr/ukano/) and the paper [HBD16](#references)
-for more details and the underlying theory.
+*UKano* is a modified version of the [ProVerif](http://proverif.inria.fr)
+tool including automatic verification of anonymity and unlinkability of 2-agents protocols.
+See references [HBD16](#references) & [H17](#references) given below for more details on
+the underlying theory.
 
 <img align="center" src="http://projects.lsv.ens-cachan.fr/ukano/pictures/International_justice_and_privacy.jpg" width="100" />
 
 
 ## Install
 
-You need OCaml >=3.00 (you can find Objective Caml at [OCaml webpage](ocaml.org)).
+You need OCaml >=3.00 (you can find Objective Caml at http://ocaml.org).
 Just type: `make`.
 The executable program `ukano` and `proverif` have been built.
 
@@ -32,16 +32,16 @@ To test the tool against examples with known expected conclusions, you can also 
 ## Usage
 
 ### Basic
-To run UKano on a protocol written in `filename` (compliant with ProVerif typed format, see [Section Expected Format](#expected-format) for more details), use 
+To run UKano on a protocol written in `filename` (compliant with ProVerif typed format, see [Section Expected Format](#expected-format) for more details of this format), use 
 ```bash
 ./ukano <filename>
 ```
-The tool describes the main steps it follows and conlcudes whether unlinkability
+The tool describes the main steps it follows and concludes whether unlinkability
 and anonymity could be established or not.
 
 
 ### How it works?
-We have proved in [HBD16](#references) that, for 2-party protocols,
+We have proved in [HBD16](#references) and [H17](#references) that, for 2-party protocols,
 unlinkability and anonmyity  follow from two sufficent conditions we
 called *Frame Opacity* (FO) and *Well-Authentication* (WA). We also show
 how to verify those two conditions relying on dedicated encodings.
@@ -52,12 +52,12 @@ directory. Each file encodes one of our two sufficient conditions.
 The one encoding FO is suffixed with `_FOpa.pi`. The second suffixed
 with `_WAuth.pi` can be used to check WA. The latter contains a query
 per conditional.
-UKano then launches proverif on those two models and parse the results
-in order to conclue whether both conditions have been established. In such
+UKano then launches `proverif` on those two files and parse the results
+in order to conclude whether both conditions have been established. In such
 a case, the tool concludes that the input protocol ensures unlinkability and
 anonymity.
 
-The folder [`./examples/`](./examples) contain some ProVerif files in the expected
+The folder [`./examples/`](./examples) contains some ProVerif files in the expected
 format (e.g., [`./examples/Feldhofer/feldhofer.pi`](./examples/Feldhofer/feldhofer.pi)). 
 They can be used as a starting point to write your own protocols.
 
@@ -66,46 +66,46 @@ They can be used as a starting point to write your own protocols.
 Here are the options you may use:
 ```bash
 $ ./ukano --help
-UKano 0.1. Cryptographic privacy verifier, by Lucca Hirschi. Based on Proverif 1.91, by Bruno Blanchet and Vincent Cheval.
+UKano v0.2 : Cryptographic privacy verifier, by Lucca Hirschi. Based on Proverif v1.91, by Bruno Blanchet and Vincent Cheval.
   --proverif            path of the ProVerif executable to use (optional, default: './proverif')
-  --idea-no-check       assume the idealization is conform (requires manual checks)
-  --idea-automatic      do not takes given diealizations into account, generate them automatically instead
-  --idea-greedy         modifies the idealization heuristics: put fresh names for all non-tuple sub-terms
-  --idea-full-syntax    modifies the idealization heuristics: go through all functions (including ones in equations) and replace identity names and let variables by holes
+  --ideal-no-check      assume the idealisation is conform (requires manual checks)
+  --ideal-automatic     do not take given diealisations into account, generate them automatically instead
+  --ideal-greedy        modifies the idealisation heuristic: put fresh names for all non-tuple sub-terms
+  --ideal-full-syntax   modifies the idealisation heuristic: go through all functions (including ones in equations) and replace identity names and let variables by holes. Conformity checks are modified accordingly.
   --only-fo             verifies the frame opacity condition only
   --only-wa             verifies the well-authentication condition only
   --clean               remove generated files after successful verification
   --less-verbose        reduce the verbosity
   --log-proverif        log in stdout all ProVerif outputs
-  -gc                   display gc statistics (optional)
+  -gc                   display gc statistics
 ```
 
 Some options are described in the next section.
 
 ### Idealizations Heuristics
-By default, the heuristics UKano uses to guess idealizations works as follows.
+By default, the heuristic UKano uses to guess idealizations works as follows.
 Given a syntactic output `u` in some role, we recursively build an idealization by case analysis on `u`:
  1. a constant, we let `u` be its idealization
  2. a session name, we let `u` be its idealization
- 3. a name that is not a session name, we let a fresh session name be its idealization 
+ 3. a name that is not a session name, we let a new session name be its idealization (but two occurrences of the same name will be idealised with the same session name) 
  4. a variable bind by an input, we let `u` be its idealization
- 5. variable bind by a let, we let a fresh session name be its idealization 
+ 5. variable bind by a let, we let a fresh session name be its idealization (but two occurrences of the same variable will be idealised with the same session name) 
  6. `u=f(u1,...,un)`, `vi` are idealizations of `ui` and `f` does not occur in equations then we let `f(v1,...,vn)` be the idealization of `u`
  7. `u=f(u1,...,un)` and `f` does occur in equations then we let a fresh session name be the idealization of `u`
 
-The options `--idea-greedy` and `--idea-full-syntax` allows to modify the above heuristics:
- - `--idea-greedy` replaces the cases 6. and 7. as follows: when `f` is not a tuple then the idealization is a fresh session name, otherwise we proceed as in 6.
- - `--idea-full-syntax` removes the case 7 and removes the condition "`f` does not occur in equations " in case 6. In case the protocol is in the shared case, UKano then displays a warning message saying that the user should verifies WA item (ii) separately.
+The options `--ideal-greedy` and `--ideal-full-syntax` allows to modify the above heuristic:
+ - `--ideal-greedy` replaces the cases 6. and 7. as follows: when `f` is not a tuple then the idealization is a fresh session name, otherwise we proceed as in 6.
+ - `--ideal-full-syntax` removes the case 7 and removes the condition "`f` does not occur in equations " in case 6. In case the protocol is in the shared case, UKano then displays a warning message saying that the user should verify WA item (ii) separately.
 
-UKano checks the confomity of guessed idealizations as well as idealizations given by the user. Those checks can be bypassed using the option `--idea-no-check`.
+UKano checks the conformity of guessed idealizations as well as idealizations given by the user. Those checks can be bypassed using the option `--ideal-no-check`.
 
-The option `--idea-automatic` makes UKano bypass idealizations given in input files and automatically guess idealizations instead.
+The option `--ideal-automatic` makes UKano bypass idealizations given in input files and automatically guess idealizations instead.
 
 
 ### Expected Format
 Only typed ProVerif files are accepted (proverif should successfully parse
 it when using the option `-in pitype`). Please refer to the manual of ProVerif
-at [Proverif webpage](http://proverif.inria.fr). Additionally, the file should
+at the [Proverif webpage](http://proverif.inria.fr). Additionally, the file should
 not define new types and only use types `bitstring` and `channel`. The file must
 declare at least one channel `c` (i.e., contains a line `free c:channel.`).
 
@@ -116,7 +116,7 @@ events), the inputted file should contain a commentary:
 ```
 and then define only one process corresponding to the whole multiple
 sessions system. This process should satisfy the syntactical
-restrictions described in [1]. However, multiple tests (conditional or
+restrictions described in [H17](#references). However, multiple tests (conditional or
 evaluation) can be performed in a row between an input and an output
 if the corresponding `else` branches are the same. You can also use most
 of syntactical sugars allowed by ProVerif (e.g., modular definitions
@@ -131,15 +131,15 @@ could not be established. You should check that they correspond to safe
 conditionals.
 
 If the tool cannot guess idealizations of outputs (to check frame opacity),
-you can play with the options described in [Sectionc Idealizations Heuristics](#idealizations-heuristics)
+you can play with the options described in [Section Idealizations Heuristics](#idealizations-heuristics)
 or compute them manually and add it to the file as explained next.
 
-First, the equational theory must declare a constant `hole` by adding this
-line: `free hole:bitstring.`. Output messages that cannot be guessed
-automatically should be of the form: `choice[u,uh]` where `u` is the real
-message outputted by the protocol and `uh` is the idealization of any concrete
-message outputted here (by using the constant `hole`). All `hole` will be replaced
-by a fresh session name.
+Output messages that cannot be guessed automatically should be of the form:
+`choice[u,uh]` where `u` is the real message outputted by the protocol and
+`uh` is the idealized message.
+If you define in the equational theory a constant `hole` (by adding this
+line: `free hole:bitstring.`) then all `hole` will be replaced by fresh
+and pairwise distinct session names.
 
 Finally, when frame opacity cannot be checked directly, it is sometimes
 possible to make ProVerif prove it just by slightly modifying the file
@@ -149,10 +149,10 @@ of names).
 
 ## Our Case Studies
 We have tested UKano on several real-world case studies.
-We list them all below. They all have a dedicatd folder in [`./examples/`](./examples).
+We list them all below. They all have a dedicated folder in [`./examples/`](./examples).
 
 Legend:
-- :white_check_mark: : means that the corresponding condition or property could be automaticaly established using UKano
+- :white_check_mark: : means that the corresponding condition or property could be automatically established using UKano
 - :x: : when a condition fails to hold or could not be established
 - :fire: : when an attack has been found
 
@@ -162,7 +162,8 @@ Legend:
 | LAK (stateless) | --  | :x: | :fire: |
 | Fixed LAK | :white_check_mark: | :white_check_mark: | :white_check_mark: |
 | BAC       | :white_check_mark: | :white_check_mark: | :white_check_mark: |
-| BAC+ PA AA | :white_check_mark: | :white_check_mark: | :white_check_mark: |
+| BAC+ PA + AA | :white_check_mark: | :white_check_mark: | :white_check_mark: |
+| BAC+ AA + PA | :white_check_mark: | :white_check_mark: | :white_check_mark: |
 | PACE (faillible dec) |  -- | :x: | :fire: |
 | PACE (as in~[BFK-09](#references))     |  -- | :x: | :fire: |
 | PACE | -- | :x: | :fire: |
@@ -179,6 +180,12 @@ You can find comprehensive benchmarks notably comparing all heuristics to build 
      In IEEE Symposium on Security and Privacy (Oakland), 2016. To appear.
      A copy can be found at http://projects.lsv.ens-cachan.fr/ukano/.
 
+[H17]: L. Hirschi.
+    PhD Thesis.
+    Automated Verification of Privacy in Security Protocols:
+    Back and Forth Between Theory & Practice.
+    A copy will soon be distributed at http://projects.lsv.ens-cachan.fr/ukano/.
+
 [BFK-09]: J. Bender, M. Fischlin, and D. Kügler.
-     Security analysis of the pace key-agreement protocol.
-     In Information Security, pages 33–48. Springer, 2009.
+    Security analysis of the pace key-agreement protocol.
+    In Information Security, pages 33–48. Springer, 2009.
