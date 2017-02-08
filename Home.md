@@ -158,7 +158,7 @@ We also list in section [Benchmarks](#benchmarks) the different results
 
 
 ### List of Case Studies
-See the table below. References to the protocols can be found at [HBD17].
+See the table below. References to the protocols can be found at [HBD17] and models that can be fed to UKano can be found in the folder [`./examples`](https://github.com/LCBH/UKano/tree/master/examples).
 
 Legend:
 - :white_check_mark: : means that the corresponding condition or property could be automaticaly established using UKano
