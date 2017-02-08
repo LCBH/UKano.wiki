@@ -82,24 +82,24 @@ UKano v0.2 : Cryptographic privacy verifier, by Lucca Hirschi. Based on Proverif
 
 Some options are described in the next section.
 
-### Idealizations Heuristics
-By default, the heuristic UKano uses to guess idealizations works as follows.
-Given a syntactic output `u` in some role, we recursively build an idealization by case analysis on `u`:
- 1. a constant, we let `u` be its idealization
- 2. a session name, we let `u` be its idealization
- 3. a name that is not a session name, we let a new session name be its idealization (but two occurrences of the same name will be idealised with the same session name) 
- 4. a variable bind by an input, we let `u` be its idealization
- 5. variable bind by a let, we let a fresh session name be its idealization (but two occurrences of the same variable will be idealised with the same session name) 
- 6. `u=f(u1,...,un)`, `vi` are idealizations of `ui` and `f` does not occur in equations then we let `f(v1,...,vn)` be the idealization of `u`
- 7. `u=f(u1,...,un)` and `f` does occur in equations then we let a fresh session name be the idealization of `u`
+### Idealisations Heuristics
+By default, the heuristic UKano uses to guess idealisations works as follows.
+Given a syntactic output `u` in some role, we recursively build an idealisation by case analysis on `u`:
+ 1. a constant, we let `u` be its idealisation
+ 2. a session name, we let `u` be its idealisation
+ 3. a name that is not a session name, we let a new session name be its idealisation (but two occurrences of the same name will be idealised with the same session name) 
+ 4. a variable bind by an input, we let `u` be its idealisation
+ 5. variable bind by a let, we let a fresh session name be its idealisation (but two occurrences of the same variable will be idealised with the same session name) 
+ 6. `u=f(u1,...,un)`, `vi` are idealisations of `ui` and `f` does not occur in equations then we let `f(v1,...,vn)` be the idealisation of `u`
+ 7. `u=f(u1,...,un)` and `f` does occur in equations then we let a fresh session name be the idealisation of `u`
 
 The options `--ideal-greedy` and `--ideal-full-syntax` allows to modify the above heuristic:
- - `--ideal-greedy` replaces the cases 6. and 7. as follows: when `f` is not a tuple then the idealization is a fresh session name, otherwise we proceed as in 6.
+ - `--ideal-greedy` replaces the cases 6. and 7. as follows: when `f` is not a tuple then the idealisation is a fresh session name, otherwise we proceed as in 6.
  - `--ideal-full-syntax` removes the case 7 and removes the condition "`f` does not occur in equations " in case 6. In case the protocol is in the shared case, UKano then displays a warning message saying that the user should verify WA item (ii) separately.
 
-UKano checks the conformity of guessed idealizations as well as idealizations given by the user. Those checks can be bypassed using the option `--ideal-no-check`.
+UKano checks the conformity of guessed idealisations as well as idealisations given by the user. Those checks can be bypassed using the option `--ideal-no-check`.
 
-The option `--ideal-automatic` makes UKano bypass idealizations given in input files and automatically guess idealizations instead.
+The option `--ideal-automatic` makes UKano bypass idealisations given in input files and automatically guess idealisations instead.
 
 
 ### Expected Format
@@ -130,13 +130,13 @@ all conditionals unsafe by default. UKano lists conditionals for which WA
 could not be established. You should check that they correspond to safe
 conditionals.
 
-If the tool cannot guess idealizations of outputs (to check frame opacity),
-you can play with the options described in [Section Idealizations Heuristics](#idealizations-heuristics)
+If the tool cannot guess idealisations of outputs (to check frame opacity),
+you can play with the options described in [Section Idealisations Heuristics](#idealisations-heuristics)
 or compute them manually and add it to the file as explained next.
 
 Output messages that cannot be guessed automatically should be of the form:
 `choice[u,uh]` where `u` is the real message outputted by the protocol and
-`uh` is the idealized message.
+`uh` is the idealised message.
 If you define in the equational theory a constant `hole` (by adding this
 line: `free hole:bitstring.`) then all `hole` will be replaced by fresh
 and pairwise distinct session names.
@@ -172,7 +172,7 @@ Legend:
 | DAA join | :white_check_mark: | :white_check_mark: | :white_check_mark: |
 | abcdh (irma) | :white_check_mark: | :white_check_mark: | :white_check_mark: |
 
-You can find comprehensive benchmarks notably comparing all heuristics to build idealization [here](https://github.com/LCBH/UKano/blob/master/examples/README.md).
+You can find comprehensive benchmarks notably comparing all heuristics to build idealisation [here](https://github.com/LCBH/UKano/blob/master/examples/README.md).
 
 ## References
 [HBD16]: L. Hirschi, D. Baelde and S. Delaune.
