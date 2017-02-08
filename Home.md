@@ -83,7 +83,7 @@ UKano v0.2 : Cryptographic privacy verifier, by Lucca Hirschi. Based on Proverif
 Some options are described in the next section.
 
 ### Idealisations Heuristics
-By default, the heuristic UKano uses to guess idealisations works as follows.
+We now describe the heuristic UKano uses by default to guess idealisations automatically.
 Given a syntactic output `u` in some role, we recursively build an idealisation by case analysis on `u`:
  1. a constant, we let `u` be its idealisation
  2. a session name, we let `u` be its idealisation
