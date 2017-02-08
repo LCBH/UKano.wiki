@@ -105,7 +105,7 @@ The option `--ideal-automatic` makes UKano bypass idealisations given in input f
 ### Expected Format
 Only typed ProVerif files are accepted (proverif should successfully parse
 it when using the option `-in pitype`). Please refer to the manual of ProVerif
-at the [Proverif webpage](http://proverif.inria.fr). Additionally, the file should
+on the [Proverif webpage](http://proverif.inria.fr). Additionally, the file should
 not define new types and only use types `bitstring` and `channel`. The file must
 declare at least one channel `c` (i.e., contains a line `free c:channel.`).
 
@@ -158,7 +158,7 @@ We also list in section [Benchmarks](#benchmarks) the different results
 
 
 ### List of Case Studies
-See the table below. References to the protocols can be found at [HBD17] and models that can be fed to UKano can be found in the folder [`./examples`](https://github.com/LCBH/UKano/tree/master/examples).
+See the table below. References to the protocols can be found in [HBD17] and models that can be fed to UKano can be found in the folder [`./examples`](https://github.com/LCBH/UKano/tree/master/examples).
 
 Legend:
 - :white_check_mark: : means that the corresponding condition or property could be automaticaly established using UKano
