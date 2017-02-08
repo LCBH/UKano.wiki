@@ -11,4 +11,6 @@ Table of Contents
       * [Expected Format](#expected-format)
          * [Improve precision](#improve-precision)
    * [Our Case Studies](#our-case-studies)
+      * [List of Case Studies](#list-of-case-studies)
+      * [Benchmarks](#benchmarks)
    * [References](#references)
