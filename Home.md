@@ -151,7 +151,7 @@ of names).
 We list all our case studies in the [next section](#list-of-case-studies) and provide
 benchmarks in section [Benchmarks](#benchmarks).
 
-Finally, note that for some protocols, pecific idealisations
+Finally, note that for some protocols, specific idealisations
 heuristics are needed as explained in the [dedicated section](#idealisations-heuristics).
 We also list in section [Benchmarks](#benchmarks) the different results
 (conclusion and time needed to conclude) one obtains depending on the chosen heuristic.
