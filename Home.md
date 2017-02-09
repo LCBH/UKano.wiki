@@ -1,4 +1,4 @@
-# UKano: UnlinKability and ANOnymity verifier
+# Manual of UKano
 > Lucca Hirschi     
 > http://projects.lsv.ens-cachan.fr/ukano/
 
