@@ -69,7 +69,8 @@ $ ./ukano --help
 UKano v0.2 : Cryptographic privacy verifier, by Lucca Hirschi. Based on Proverif v1.91, by Bruno Blanchet and Vincent Cheval.
   --proverif            path of the ProVerif executable to use (optional, default: './proverif')
   --ideal-no-check      assume the idealisation is conform (requires manual checks)
-  --ideal-automatic     do not take given idealisation heuristic: put fresh names for all non-tuple sub-terms
+  --ideal-automatic     do not take given idealisations into account, generate them automatically instead
+  --ideal-greedy        modifies the idealisation heuristic: put fresh names for all non-tuple sub-terms
   --ideal-full-syntax   modifies the idealisation heuristic: go through all functions (including ones in equations) and replace identity names and let variables by holes. Conformity checks are modified accordingly.
   --only-fo             verifies the frame opacity condition only
   --only-wa             verifies the well-authentication condition only
