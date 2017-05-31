@@ -237,7 +237,7 @@ We also report on the table below the time needed to find an attack (on well-aut
     PhD Thesis.
     Automated Verification of Privacy in Security Protocols:
     Back and Forth Between Theory & Practice.
-    A copy will soon be distributed at http://projects.lsv.ens-cachan.fr/ukano/.
+    A copy is available at http://www.lsv.fr/~hirschi/defense.php.
 
 [BFK-09]: J. Bender, M. Fischlin, and D. Kügler.
     Security analysis of the pace key-agreement protocol.
