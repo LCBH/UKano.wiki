@@ -46,7 +46,7 @@ The tool describes the main steps it follows and concludes whether unlinkability
 and anonymity could be established or not.
 
 
-### How it works?
+### How does it work?
 We have proved in [HBD18](#references) (preliminary versions in [HBD16](#references) and [H17](#references))
 that, for 2-party protocols, unlinkability and anonmyity follow from two sufficent conditions we
 called *Frame Opacity* (FO) and *Well-Authentication* (WA). We also show how to verify those two
